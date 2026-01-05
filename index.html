@@ -100,8 +100,10 @@
             language: navigator.language
         };
 
-        // REPLACE 'localhost' with your laptop IP for mobile testing!
-        fetch('http://localhost:5000/log', {
+        // Use relative URL for seamless container communication
+        const apiUrl = window.location.origin + '/log';
+        
+        fetch(apiUrl, {
             method: 'POST',
             mode: 'cors',
             headers: {

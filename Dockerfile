@@ -4,17 +4,18 @@ FROM python:3.11-slim
 # Set working directory in container
 WORKDIR /app
 
+# Create static folder for frontend
+RUN mkdir -p /app/static
+
 # Copy application files
 COPY server.py .
-COPY index.html .
+COPY index.html ./static/
+COPY requirements.txt .
 
 # Install required Python packages
-RUN pip install --no-cache-dir \
-    flask==3.1.2 \
-    flask-cors==6.0.2 \
-    user-agents==2.2.0
+RUN pip install  -r requirements.txt
 
-# Expose port 5000
+# Expose port 5000 (backend API + frontend server)
 EXPOSE 5000
 
 # Run the Flask application
