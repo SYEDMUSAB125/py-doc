@@ -9,9 +9,11 @@ CORS(app)
 
 
 # Route to serve index.html
-@app.route('/')
+@app.route('/', methods=['GET'])
 def serve_index():
     return send_from_directory(app.static_folder, 'index.html')
+
+
 
 # API endpoint for logging data
 @app.route('/log', methods=['POST'])
